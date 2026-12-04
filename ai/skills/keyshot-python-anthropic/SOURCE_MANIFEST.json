@@ -40,7 +40,7 @@
     },
     {
       "path": "AI/examples/openpbr_material_converter.py",
-      "sha256": "4248ef8cdc3647eda582ea74dcd94c42efc764e020ce4a7f6f1bf56b3d0f0d27"
+      "sha256": "58512871ede8ef14dd9e35cb21a276857c5ebb6e60b54bb50f3e918565af43fc"
     },
     {
       "path": "AI/glossary.md",
@@ -180,7 +180,7 @@
     },
     {
       "path": "AI/materials/Material_OpenPBR.txt",
-      "sha256": "ef633aad0f5b8fe994cd4325b0aa8ff316cfc89fb480829331fa45e52dc19b53"
+      "sha256": "91bc48c1dd8e7f734665cd0485a251d1f8c3b27cf511c0372a25af8d9930537c"
     },
     {
       "path": "AI/materials/Material_Paint.txt",
@@ -248,7 +248,7 @@
     },
     {
       "path": "AI/materials/openpbr_material_converter.py",
-      "sha256": "4248ef8cdc3647eda582ea74dcd94c42efc764e020ce4a7f6f1bf56b3d0f0d27"
+      "sha256": "58512871ede8ef14dd9e35cb21a276857c5ebb6e60b54bb50f3e918565af43fc"
     },
     {
       "path": "AI/reference/mode-comparison.md",

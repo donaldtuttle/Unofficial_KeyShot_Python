@@ -124,6 +124,7 @@
 - [Batch Create Multi-Material Sub-Materials with Custom Advanced Shader Parameters.py](examples/materials.md#batch-create-multi-material-sub-materials-with-custom-advanced-shader-parameterspy)
 - <a name="material-to-openpbr-converter"></a>[openpbr_material_converter.py](examples/openpbr_material_converter.py)
   - [OpenPBR parameter reference](../lux%20python%20material%20scripting%20guide%20and%20parameters/Material%20OpenPBR.txt)
+  - **Limitation:** This converter does not support KeyShot-specific materials that have no direct OpenPBR equivalent, such as Anodized Metals and Ground Material. Anodized Metal appearances may not be preserved even if a generic Metal conversion is attempted.
 
 ### Model
 

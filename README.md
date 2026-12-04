@@ -79,6 +79,7 @@ The repository also includes scripts I've shared with the KeyShot community. The
 
 - [KeyShot Information Inspector v1.2.1](lux%20scripts/examples/inspector/KeyShot_Inspector_1_2.py): A GUI diagnostic utility with 72 selectable report operations across 12 categories. The author tested v1.2.0 and v1.2.1 in KeyShot and confirmed both working. See the [quick start and safety notes](lux%20scripts/examples/inspector/README_KeyShot_Inspector_v1_2_0.md) and [complete user guide](lux%20scripts/examples/inspector/KeyShot_Information_Inspector_v1_2_0_User_Guide.md).
 - [Material-to-OpenPBR Converter](lux%20scripts/examples/openpbr_material_converter.py): A material conversion example using shader parameters and material graph connections. See the [OpenPBR parameter reference](lux%20python%20material%20scripting%20guide%20and%20parameters/Material%20OpenPBR.txt) and [shader node types and parameters](lux%20python%20scripting%20guides/KeyShotPythonScripting_ShaderNodeTypes%26Parameters_Documentation.md).
+  - **Limitation:** This converter does not support KeyShot-specific materials that have no direct OpenPBR equivalent, such as Anodized Metals and Ground Material. Anodized Metal appearances may not be preserved even if a generic Metal conversion is attempted.
 
 For related GUI, API, transformation, and scripting guides, see the [documentation index](lux%20python%20scripting%20guides/KeyShotPythonScripting_ToC.md).
 

@@ -1,4 +1,6 @@
 # kpsa: allow S-HEADLESS-GUARD -- GUI-only tool
+# NOTE: This converter does not support KeyShot-specific materials that have no direct OpenPBR equivalent, such as Anodized Metals and Ground Material.
+# Anodized Metal appearances may not be preserved even if a generic Metal conversion is attempted.
 """
 KeyShot OpenPBR Material Converter v0.5.0
 Converts supported KeyShot materials to OpenPBR (lux_openpbr)

@@ -1,415 +1,913 @@
-# KeyShotPythonScripting MaterialGraph Copy Of A Copy Guide
+# Material Colorways: Export to CSV and Replicate a Material
 
-## Table of Contents
+This guide demonstrates a two-script workflow for creating a color variation of an existing scene material in KeyShot. The first script exports a summary of scene materials to `colorways.csv`. The second uses a color from that CSV to create a named material copy and attempts to add it to the selected material's Multi-Material.
 
-- [Manual Copy of Material Graphs Using KeyShot API](#manual-copy-of-material-graphs-using-keyshot-api)
-- [Breakdown of the lux.createMultiMaterial() Method:](#breakdown-of-the-luxcreatemultimaterial-method)
-- [Why lux.createMultiMaterial() Works for Copying Material Graphs:](#why-luxcreatemultimaterial-works-for-copying-material-graphs)
-- [Advantages of Using lux.createMultiMaterial():](#advantages-of-using-luxcreatemultimaterial)
-  - [Potential Application for Sub-Materials:](#potential-application-for-sub-materials)
-  - [Summary:](#summary)
-  - [Considerations:](#considerations)
-- [The Essence of lux.createMultiMaterial() for Copying Material Graphs](#the-essence-of-luxcreatemultimaterial-for-copying-material-graphs)
-  - [Understanding the Concept: Why You Need This Approach](#understanding-the-concept-why-you-need-this-approach)
-  - [How lux.createMultiMaterial() Solves This Problem](#how-luxcreatemultimaterial-solves-this-problem)
-  - [Practical Example: Why This Matters](#practical-example-why-this-matters)
-  - [Step-by-Step Recap](#step-by-step-recap)
-  - [Why This is a Powerful Technique](#why-this-is-a-powerful-technique)
-  - [What to Keep in Mind](#what-to-keep-in-mind)
-  - [Final Thought](#final-thought)
+The two original scripts are reproduced in full below, with their author, version, comments, and implementation retained. This workflow is not a manual node-and-edge copy or a material-graph import. The CSV supplies the color and name suffix; the existing scene material supplies the material to copy.
 
-## Debugging in KeyShot Guide TOC
+> [!IMPORTANT]
+> The replication script attempts **one color variation per run**, using the first data row of the CSV. It is not a batch colorway importer. It modifies the original material by enabling Multi-Material before creating the copy. Work in a saved copy of your scene and check the result before saving.
 
-1. [Debugging in KeyShot](KeyShotPythonScripting_Debugging_Guide.md#debugging-in-keyshot)
-   - [1.1 KeyShot Debugging Environment Limitations](KeyShotPythonScripting_Debugging_Guide.md#11-keyshot-debugging-environment-limitations)
-     - [1.1.1 No Native Interactive Debugger](KeyShotPythonScripting_Debugging_Guide.md#111-no-native-interactive-debugger)
-     - [1.1.2 Script Running Context](KeyShotPythonScripting_Debugging_Guide.md#112-script-running-context)
-   - [1.2 Practical Alternatives for Debugging in KeyShot](KeyShotPythonScripting_Debugging_Guide.md#12-practical-alternatives-for-debugging-in-keyshot)
-     - [1.2.1 Logging](KeyShotPythonScripting_Debugging_Guide.md#121-logging)
-     - [1.2.2 Conditional Logging as Breakpoints](KeyShotPythonScripting_Debugging_Guide.md#122-conditional-logging-as-breakpoints)
-     - [1.2.3 Step-by-Step Execution with User Input](KeyShotPythonScripting_Debugging_Guide.md#123-step-by-step-execution-with-user-input)
-   - [1.3 Implementation Example for Debugging](KeyShotPythonScripting_Debugging_Guide.md#13-implementation-example-for-debugging)
-     - [1.3.1 Logging Scene Information](KeyShotPythonScripting_Debugging_Guide.md#131-logging-scene-information)
-     - [1.3.2 Transforming Nodes with Logging](KeyShotPythonScripting_Debugging_Guide.md#132-transforming-nodes-with-logging)
-   - [1.4 Challenges with Real Breakpoints](KeyShotPythonScripting_Debugging_Guide.md#14-challenges-with-real-breakpoints)
-     - [1.4.1 No Interactive Debugger](KeyShotPythonScripting_Debugging_Guide.md#141-no-interactive-debugger)
-     - [1.4.2 Manual Inspection with Logging and Print Statements](KeyShotPythonScripting_Debugging_Guide.md#142-manual-inspection-with-logging-and-print-statements)
-   - [1.5 Using Python Tools for External Debugging](KeyShotPythonScripting_Debugging_Guide.md#15-using-python-tools-for-external-debugging)
-     - [1.5.1 Pdb Debugger](KeyShotPythonScripting_Debugging_Guide.md#151-pdb-debugger)
-   - [1.6 Summary for Debugging Documentation](KeyShotPythonScripting_Debugging_Guide.md#16-summary-for-debugging-documentation)
-     - [1.6.1 No Native Debugger in KeyShot](KeyShotPythonScripting_Debugging_Guide.md#161-no-native-debugger-in-keyshot)
-     - [1.6.2 Alternatives for Effective Debugging](KeyShotPythonScripting_Debugging_Guide.md#162-alternatives-for-effective-debugging)
-     - [1.6.3 Implementation Guidance](KeyShotPythonScripting_Debugging_Guide.md#163-implementation-guidance)
-     - [1.6.4 Challenges and Limitations](KeyShotPythonScripting_Debugging_Guide.md#164-challenges-and-limitations)
-   - [1.7 Best Practices for Debugging KeyShot Scripts](KeyShotPythonScripting_Debugging_Guide.md#17-best-practices-for-debugging-keyshot-scripts)
-     - [1.7.1 Use Logging Extensively to Trace Script Execution](KeyShotPythonScripting_Debugging_Guide.md#171-use-logging-extensively-to-trace-script-execution)
-     - [1.7.2 Simulate Breakpoints with Conditional Logging](KeyShotPythonScripting_Debugging_Guide.md#172-simulate-breakpoints-with-conditional-logging)
-     - [1.7.3 Manual Stepping Using Input for Line-by-Line Execution](KeyShotPythonScripting_Debugging_Guide.md#173-manual-stepping-using-input-for-line-by-line-execution)
-     - [1.7.4 Create Debug Functions for Scene and Material Inspection](KeyShotPythonScripting_Debugging_Guide.md#174-create-debug-functions-for-scene-and-material-inspection)
-     - [1.7.5 Centralize Logging Configuration](KeyShotPythonScripting_Debugging_Guide.md#175-centralize-logging-configuration)
-     - [1.7.6 Document Logging Intent in Your Script](KeyShotPythonScripting_Debugging_Guide.md#176-document-logging-intent-in-your-script)
-     - [1.7.7 Error Handling and Logging Exceptions](KeyShotPythonScripting_Debugging_Guide.md#177-error-handling-and-logging-exceptions)
-   - [1.8 Example Scenarios for Using Logs in Debugging](KeyShotPythonScripting_Debugging_Guide.md#18-example-scenarios-for-using-logs-in-debugging)
-     - [1.8.1 Incorrect Material Assignment](KeyShotPythonScripting_Debugging_Guide.md#181-incorrect-material-assignment)
-     - [1.8.2 Hierarchy Mismatch](KeyShotPythonScripting_Debugging_Guide.md#182-hierarchy-mismatch)
-     - [1.8.3 API Function Errors](KeyShotPythonScripting_Debugging_Guide.md#183-api-function-errors)
-   - [1.9 Conclusion for Debugging Best Practices in KeyShot](KeyShotPythonScripting_Debugging_Guide.md#19-conclusion-for-debugging-best-practices-in-keyshot)
+## Contents
 
+- [Quick start](#quick-start)
+- [Script 1 — Export scene materials to colorways.csv (v1.3.26)](#script-1--export-scene-materials-to-colorwayscsv-v1326)
+- [Script 2 — Replicate a material from CSV (v1.0.0)](#script-2--replicate-a-material-from-csv-v100)
+- [Limitations and troubleshooting](#limitations-and-troubleshooting)
+- [Original scripts](#original-scripts)
+  - [Exporter v1.3.26](#exporter-v1326)
+  - [Replicator v1.0.0](#replicator-v100)
 
-Let’s dive deeper into how KeyShot’s API allows for “copying” materials and material graphs, especially focusing on using functions like lux.createMultiMaterial() to create duplicates.
+## Quick start
 
-## Manual Copy of Material Graphs Using KeyShot API
+1. Open a scene in KeyShot's scripting environment. Make sure the exporter has permission to write to the existing folder `C:/Users/Public/Documents/KeyShot Studio/Scripts/CSV/`.
+2. Run the [exporter](#exporter-v1326). It writes `colorways.csv` to that folder, replacing any file with the same name. Check the printed summary and the CSV before continuing.
+3. In a separate working copy of the CSV, place the desired color in the first data row, below the headers. Keep valid numeric `Color RGB` values in all remaining rows, or retain only the desired row. The replicator attempts to parse every row before it uses the first one.
+4. In KeyShot, open the scene containing the material you want to replicate. Run the [replicator](#replicator-v100), select an existing scene material, and browse to the prepared CSV file.
+5. Check the scripting console for the color assignment and sub-material addition messages. Inspect the selected material's Multi-Material and the new material's diffuse color in KeyShot. The script does not save the scene automatically.
 
+## Script 1 — Export scene materials to colorways.csv (v1.3.26)
+
+**Purpose:** Collect material attributes from the current scene into one CSV file, so that colors and other recorded attributes can be inspected outside the scene.
+
+The script obtains the scene material names with `lux.getSceneMaterials()`. For each name, it retrieves the material graph and walks its nodes and parameters. Materials without a retrieved graph are skipped. The script then removes duplicate material names (keeping the first entry), writes the CSV, and prints a summary report to the scripting console.
+
+Unlike a per-material export, this script writes a single file at the following fixed path:
+
+```text
+C:/Users/Public/Documents/KeyShot Studio/Scripts/CSV/colorways.csv
+```
+
+It does not open a file dialog, create the destination directory, or append to an existing file. It opens the output in write mode.
+
+### CSV columns
+
+The exporter writes the following headers in this exact order:
+
+| Column | What the exporter records |
+| --- | --- |
+| `Color Name` | Scene material name. |
+| `Material Type` | Recognized shader type from the material graph; defaults to `Unknown`. |
+| `Color RGB` | Value from a parameter named `base_color`, `diffuse`, `color`, or `transmission`; either an RGB string, `Texture`, or `None`. |
+| `Specular Color RGB` | Value from `specular` or `specular_color`, represented the same way. |
+| `Specular Texture` | Texture reference detected for a specular color parameter. |
+| `Ambient Color` | Value from `ambient`, represented as RGB, `Texture`, or `None`. |
+| `Ambient Texture` | Texture reference detected for an ambient parameter. |
+| `Roughness` | Value of `roughness` when the material type identified at that point is not `Glass`. |
+| `Texture Name` | Shared texture field populated from certain color, `texture`, or `opacitymap` parameters. |
+| `Bump` | Value from `bump_height` or a non-pure `bumpmap`/`bump` parameter; forced to `None` for Flat materials. It is not necessarily a numeric bump height. |
+
+The exporter converts RGB/RGBA tuples or lists to colon-separated RGB integers by multiplying the first three components by 255 and applying `int()`. Each component is formatted with at least three digits, such as `128:064:032`. Alpha is not exported, and no range clamping or color-space conversion is performed.
+
+The material-type mapping in the script recognizes Material (`__root`), Generic, Advanced, Metal, Glass Solid, Glass, Paint, Plastic, Plastic Cloudy, Diffuse, and Flat. A parameter for which `isPure()` is true is represented by a missing value rather than read with `getValue()`. The texture helper treats strings as possible texture references and also checks for a `getTextureFileName()` method. When a color parameter produces a non-`None` texture reference, it records `Texture` in the corresponding color column instead of RGB numbers.
+
+Because the script walks all nodes, later matching parameters can overwrite earlier recorded values. In particular, the shared `Texture Name` field is not a complete list of texture references. The special handling of `texture` skips nodes with shader identifiers `lux_diffuse` and `lux_constant`; the `opacitymap` branch can still set the shared field. This is a summary of selected graph attributes, not a lossless serialization of the graph, every node, every connection, or the texture files themselves.
+
+## Script 2 — Replicate a material from CSV (v1.0.0)
+
+<a name="manual-copy-of-material-graphs-using-keyshot-api"></a>
+
+**Purpose:** Use a CSV color to create a recolored copy of a material selected from the current scene, using KeyShot's Multi-Material operations.
+
+### CSV input and row selection
+
+The replicator uses only the exact column names `Color Name` and `Color RGB`; the other eight exporter columns are not used. The selected scene material does not have to have the same name as the CSV entry. `Color Name` is used as a naming suffix, not to look up the source material.
+
+For example, a minimal input for one color variation is:
+
+```csv
+Color Name,Color RGB
+Blue,025:100:200
+```
+
+With a selected scene material named `Housing`, the script requests a new material named `Housing_Blue` and normalizes the three color values by dividing each by `255.0`.
+
+The CSV reader iterates over all rows containing the required column names and parses their RGB strings with `int()` and a colon delimiter. Only after parsing is complete does the main flow read `color_data[0]`, the first parsed data row. It does not search for the first usable color or make a variant for each row. Use three integer components in the range 0–255; the parser itself does not check the number of components or their range.
+
+### Material operations
+
+The script performs the following operations in order:
+
+1. **Select a source material.** `lux.getSceneMaterials()` populates the material selection dialog. A second dialog selects an existing CSV file. Canceling either dialog stops the workflow.
+2. **Enable Multi-Material on the source.** It retrieves the source with `lux.getMaterialGraph(name=selected_material_name)` and calls `setMultiMaterial(enable=True)` on that graph. This changes the original material, not just the copy.
+3. **Create a named copy.** It calls `lux.createMultiMaterial(name=copied_material_name, mat=selected_material_name)`, where the requested name is the selected material name followed by `_` and the CSV `Color Name`. The script relies on that KeyShot operation; it does not explicitly create or reconnect graph nodes.
+4. **Apply the color to the copy.** It retrieves the copied material's graph and searches its nodes and their parameters. A parameter must be named exactly `diffuse` **and** have type `lux.PARAMETER_TYPE_COLORALPHA`. It attempts `parameter.setValue(normalized_rgb)` and stops after the first successful assignment. With a three-channel CSV color, the value passed is a three-component normalized tuple; the script does not supply a separate alpha component.
+5. **Add the copy to the original Multi-Material.** It retrieves the original Multi-Material with `lux.getMultiMaterial(original_material_name)`, reads `getSubMaterials()`, appends the requested copy name to that list, and passes the new list to `setSubMaterials()`.
+
+The operation therefore uses the selected material as the source of the copy, and the first CSV row as the source of the diffuse color and suffix. The exporter may report many material types and color parameters, but the replicator edits only a compatible `diffuse` parameter. It does not fall back to `base_color`, `color`, `transmission`, or any other parameter.
+
+## Limitations and troubleshooting
+
+| Symptom or limitation | What to check |
+| --- | --- |
+| Export cannot write `colorways.csv`. | The fixed parent directory must exist and be writable. The exporter does not create it. |
+| No variation is created even though the first row looks correct. | Check the entire CSV for invalid RGB values such as `Texture`, `None`, blanks, or other malformed strings. An exception in any row makes the parser return an empty list, including when the first row was valid. Also check the exact required headers. |
+| A copy cannot be recolored. | The copied graph must expose a writable parameter named `diffuse` of type `lux.PARAMETER_TYPE_COLORALPHA`. Check the console for a missing graph or color assignment failure. The exporter recognizing a material's color does not guarantee compatibility with the replicator. |
+| A copy is created but is missing from the original Multi-Material. | Check the console for errors retrieving the Multi-Material, retrieving its sub-materials, or setting the amended list. The helper reports failures without propagating them; the caller can return the copied name even when addition fails. |
+| A name already exists or a color is repeated. | There is no collision check, suffix sanitization, or duplicate-sub-material check. Prepare a suitable color name and inspect the result before repeating a run. |
+
+**Scope of the demonstration:**
+
+- Only one variation is attempted per run. The CSV does not restore roughness, bump, specular, ambient, textures, material types, graph nodes, or connections.
+- The script does not automatically select an active sub-material, assign the result to an object, save a material to a library, or save the scene. The original v1.0.0 header mentions assigning to the first scene-tree child, but the implementation does not perform any scene-tree assignment. The node-type constants in that header section are not used by the workflow.
+- Multi-Material is enabled before cloning, and cloning occurs before color assignment. A later failure may leave the source converted to a Multi-Material or a newly created material in the scene. There is no rollback. Do not assume that a failed run left the scene unchanged.
+- The reproduction below preserves the original code rather than introducing a different copy mechanism or promising how KeyShot internally handles node IDs and connections. Inspect the resulting graph and its sub-materials in the target scene; this guide does not assert runtime or cross-version behavior beyond the supplied implementations.
+
+## Original scripts
+
+These are the two original scripts for this workflow. Run them separately, in the order described above; they are not one combined script.
+
+### Exporter v1.3.26
 
 ```python
-# AUTHOR: LUX DT ChatGPT
-# VERSION: 1.3.6
-# PURPOSE: This script duplicates a material using lux.createMultiMaterial(), and then explicitly duplicates each node and edge 
-# from the original material graph into the copied material graph. This script also demonstrates adding the duplicated material 
-# as a sub-material into an existing Multi-Material in KeyShot.
+# AUTHOR LUX DT ChatGPT
+
+# VERSION 1.3.26
+
+# Get scene material parameters and save them to a CSV file, C:/Users/Public/Documents/KeyShot Studio/Scripts/CSV/colorways.csv.
+
+
+
 import lux
 
-def add_copied_material_to_multimaterial(material_name, multi_material_name):
-    """
-    Duplicates the material specified by `material_name`, converts it to a Multi-Material, and adds it as a sub-material to
-    the existing Multi-Material `multi_material_name`.
+import csv
 
-    Parameters:
-    - material_name (str): Name of the original material to be duplicated.
-    - multi_material_name (str): Name of the Multi-Material to which the duplicated material will be added.
-    """
+
+
+def get_color_string(color):
+
+    """Helper function to convert color tuple to string format 'R:G:B'"""
+
+    if color is None or not isinstance(color, (tuple, list)) or len(color) not in [3, 4]:
+
+        return "None"
+
     try:
-        # Step 1: Create a new Multi-Material (Copy of the Original)
-        # This step clones the original material and gives it a new name.
-        copied_material_name = f"{material_name}_Copy"
-        clone_multi_material = lux.createMultiMaterial(name=copied_material_name, mat=material_name)
 
-        if clone_multi_material is None:
-            raise ValueError(f"Failed to create a copy of the material '{material_name}'")
+        # Ensure we handle both RGB and RGBA formats
 
-        print(f"Material '{copied_material_name}' copied successfully using lux.createMultiMaterial().")
+        color = list(color)
 
-        # Step 2: Enable the copied material as a Multi-Material container
-        # Once the material is copied, get the material graph and enable it for multi-material capabilities.
-        copied_material_graph = lux.getMaterialGraph(name=copied_material_name)
-        if copied_material_graph is None:
-            raise ValueError(f"Material graph for '{copied_material_name}' not found")
+        if len(color) == 3:
 
-        copied_material_graph.setMultiMaterial(enable=True)
-        print(f"Material '{copied_material_name}' enabled as a multi-material.")
+            color.append(1.0)  # Add full opacity if alpha is missing
 
-        # Step 3: Retrieve the Original Material Graph and Duplicate Nodes and Parameters
-        # We now need to copy the nodes and connections from the original material graph.
-        original_material_graph = lux.getMaterialGraph(name=material_name)
-        if original_material_graph is None:
-            raise ValueError(f"Original material graph for '{material_name}' not found.")
+        return ":".join(f"{int(c*255):03}" for c in color[:3])  # Only take RGB components
 
-        print(f"Duplicating nodes and parameters from '{material_name}' to '{copied_material_name}'...")
-
-        # Step 4: Use the explicit node and parameter duplication approach
-        duplicate_material_graph(original_material_graph, copied_material_graph)
-
-        # Step 5: Retrieve the MultiMaterial in which we want to add the copied material
-        multi_material = lux.getMultiMaterial(multi_material_name)
-        if multi_material is None:
-            raise ValueError(f"Multi-material '{multi_material_name}' not found")
-
-        # Display current sub-materials in the MultiMaterial for reference
-        sub_materials = multi_material.getSubMaterials()
-        current_sub_materials_names = [str(mat) for mat in sub_materials]
-        print(f"Current sub-materials in '{multi_material_name}': {current_sub_materials_names}")
-
-        # Step 6: Add the copied material as a sub-material by using its name
-        # Use the setSubMaterials method to append the new copied material.
-        if hasattr(multi_material, 'setSubMaterials'):
-            new_sub_materials_names = current_sub_materials_names + [copied_material_name]
-            multi_material.setSubMaterials(new_sub_materials_names)
-            print(f"Copied material '{copied_material_name}' successfully added to '{multi_material_name}' as a sub-material.")
-        else:
-            raise AttributeError(f"'MultiMaterial' object has no method 'setSubMaterials'.")
-
-        # Step 7: Visualize the updated list of sub-materials
-        updated_sub_materials = multi_material.getSubMaterials()
-        print(f"Updated sub-materials in '{multi_material_name}': {[str(mat) for mat in updated_sub_materials]}")
-
-    except AttributeError as ae:
-        print(f"An attribute error occurred: {ae}")
     except Exception as e:
-        print(f"An error occurred: {e}")
+
+        print(f"Error converting color {color}: {e}")
+
+        return "None"
 
 
-# Function to duplicate nodes and edges explicitly with enhanced error handling
-def duplicate_material_graph(source_graph, target_graph):
-    """
-    Duplicate all nodes and parameters from one material graph to another, and attempt to reconnect edges.
-    
-    Parameters:
-    - source_graph (MaterialGraph): The original material graph to be duplicated.
-    - target_graph (MaterialGraph): The target material graph where nodes and edges will be copied.
-    """
-    node_mapping = {}  # Keep track of original and new nodes to reconnect edges
 
-    # Step A: Duplicate nodes with detailed error handling
-    for node in source_graph.getNodes():
-        try:
-            # Create a duplicate node in the target graph
-            new_node = duplicate_node(node, target_graph)
-            if new_node:
-                # Duplicate all parameters from the original node to the new node
-                duplicate_parameters(node, new_node)
-                node_mapping[node] = new_node  # Map original node to its duplicate
-                print(f"Node '{node.getName()}' duplicated successfully.")
-        except Exception as e:
-            print(f"Error duplicating node '{node.getName()}': {e}")
+def get_texture_info(param_value):
 
-    # Step B: Duplicate edges with detailed error handling
-    for node in source_graph.getNodes():
-        if node in node_mapping:
-            for edge in node.getOutputEdges():
-                source_node = node_mapping.get(edge.getSourceNode())
-                target_node = node_mapping.get(edge.getTargetNode())
-                param_name = edge.getID()
+    """Helper function to get the texture info from a parameter value"""
 
-                # Ensure parameter name is a string before using
-                if not isinstance(param_name, str):
-                    param_name = str(param_name)
+    if isinstance(param_value, str):
 
-                if source_node and target_node:
-                    try:
-                        # Create a new edge in the target graph to replicate the original connections
-                        target_graph.newEdge(source_node, target_node, param_name)
-                        print(f"Edge created between '{source_node.getName()}' and '{target_node.getName()}' using parameter '{param_name}'.")
-                    except Exception as e:
-                        print(f"Error creating edge between '{source_node.getName()}' and '{target_node.getName()}': {e}")
-                else:
-                    print(f"Invalid source or target node for edge: {source_node}, {target_node}")
+        print(f"Texture detected: {param_value}")
+
+        return param_value  # This might be a texture file path.
+
+    elif hasattr(param_value, 'getTextureFileName'):
+
+        texture_file = param_value.getTextureFileName()
+
+        print(f"Texture detected: {texture_file}")
+
+        return texture_file
+
+    print("No texture detected")
+
+    return None  # No texture connected.
 
 
-# Function to duplicate a single node in the target graph
-def duplicate_node(node, target_graph):
-    """
-    Duplicate a node from the source graph into the target graph.
-    
-    Parameters:
-    - node (ShaderNode): The node from the source graph to be duplicated.
-    - target_graph (MaterialGraph): The graph where the new node will be added.
-    
-    Returns:
-    - new_node (ShaderNode): The duplicated node in the target graph.
-    """
+
+def get_parameter_value(param):
+
+    """Helper function to get the value of a parameter safely"""
+
     try:
-        # Create a new node in the target graph with the same type as the original
-        new_node = target_graph.newNode(node.getType())
-        new_node.setName(f"{node.getName()}_Copy")
-        return new_node
+
+        if param.isPure():
+
+            return None  # Returning None for pure parameters
+
+        return param.getValue()
+
     except Exception as e:
-        print(f"Error creating a new node from '{node.getName()}': {e}")
+
+        print(f"Error getting parameter value: {e}")
+
         return None
 
 
-# Function to duplicate all parameters from one node to another
-def duplicate_parameters(original_node, new_node):
+
+def save_material_graph_info_to_csv(file_path):
+
+    all_materials = lux.getSceneMaterials()  # Get all materials from the scene
+
+    material_info = []
+
+    summary_report = []
+
+
+
+    material_shaders = {
+
+        '__root': 'Material',
+
+        'lux_generic': 'Generic',
+
+        'lux_advanced': 'Advanced',
+
+        'lux_metal': 'Metal',
+
+        'lux_glass_simple': 'Glass Solid',
+
+        'lux_window_glass': 'Glass',
+
+        'lux_paint': 'Paint',
+
+        'lux_plastic_simple': 'Plastic',
+
+        'lux_cloudy_plastic': 'Plastic Cloudy',
+
+        'lux_diffuse': 'Diffuse',
+
+        'lux_constant': 'Flat'
+
+    }
+
+
+
+    for material_name in all_materials:
+
+        material_graph = lux.getMaterialGraph(material_name)
+
+        if material_graph is not None:
+
+            color_rgb = "None"
+
+            specular_color_rgb = "None"
+
+            ambient_color = "None"
+
+            roughness = "None"
+
+            bump_height = "None"  # None if no bump_height is specified
+
+            texture_name = "None"
+
+            specular_texture = "None"
+
+            ambient_texture = "None"
+
+            material_type = "Unknown"
+
+
+
+            nodes = material_graph.getNodes()
+
+            for node in nodes:
+
+                node_type_info = node.getType() if hasattr(node, 'getType') and node.getType() else "Unknown"
+
+                node_shader_name = node_type_info['name'] if isinstance(node_type_info, dict) and 'name' in node_type_info else node_type_info
+
+
+
+                if node_shader_name in material_shaders:
+
+                    material_type = material_shaders[node_shader_name]
+
+
+
+                parameters = node.getParameters()
+
+                for param in parameters:
+
+                    param_name = param.getName()
+
+                    param_value = get_parameter_value(param)
+
+                    texture_info = get_texture_info(param_value)
+
+                    if param_name in ["base_color", "diffuse", "color", "transmission"]:
+
+                        if texture_info is not None:
+
+                            print(f"Setting color_rgb to Texture for material {material_name}, param {param_name}")
+
+                            color_rgb = "Texture"
+
+                            texture_name = texture_info
+
+                        else:
+
+                            color_rgb = get_color_string(param_value)
+
+                    elif param_name in ["specular", "specular_color"]:
+
+                        if texture_info is not None:
+
+                            specular_color_rgb = "Texture"
+
+                            specular_texture = texture_info
+
+                        else:
+
+                            specular_color_rgb = get_color_string(param_value)
+
+                    elif param_name == "ambient":
+
+                        if texture_info is not None:
+
+                            ambient_color = "Texture"
+
+                            ambient_texture = texture_info
+
+                        else:
+
+                            ambient_color = get_color_string(param_value)
+
+                    elif param_name == "roughness" and material_type != "Glass":
+
+                        roughness = param_value if param_value is not None else "None"
+
+                        print(f"Material: {material_name}, Node: {node.getName()}, Roughness Value: {roughness}")
+
+                    elif param_name == "bump_height":
+
+                        bump_height = param_value if param_value is not None else "None"
+
+                        print(f"Material: {material_name}, Node: {node.getName()}, Bump Height Value: {bump_height}")
+
+                    elif param_name in ["bumpmap", "bump"]:
+
+                        if param_value is not None and not param.isPure():
+
+                            bump_height = param_value
+
+                            print(f"Material: {material_name}, Node: {node.getName()}, Bump Value: {bump_height}")
+
+                    elif param_name == "texture":
+
+                        if node_shader_name != 'lux_diffuse' and node_shader_name != 'lux_constant':  # Ensure texture_name only for bump map, not for diffuse or flat materials
+
+                            texture_name = texture_info
+
+                    elif param_name == "opacitymap":
+
+                        texture_name = texture_info
+
+
+
+            # Correct handling of Flat materials
+
+            if material_type == "Flat":
+
+                bump_height = "None"
+
+
+
+            material_info.append([
+
+                material_name, material_type, color_rgb, specular_color_rgb, specular_texture, ambient_color, ambient_texture, roughness, texture_name, bump_height
+
+            ])
+
+            summary_report.append(f"Material: {material_name}, Type: {material_type}, Color RGB: {color_rgb}, Specular Color RGB: {specular_color_rgb}, Specular Texture: {specular_texture}, Ambient Color: {ambient_color}, Ambient Texture: {ambient_texture}, Roughness: {roughness}, Texture Name: {texture_name}, Bump Height: {bump_height}")
+
+
+
+    # Remove duplicate entries
+
+    unique_material_info = []
+
+    seen_materials = set()
+
+    for entry in material_info:
+
+        if entry[0] not in seen_materials:
+
+            unique_material_info.append(entry)
+
+            seen_materials.add(entry[0])
+
+
+
+    with open(file_path, mode='w', newline='') as file:
+
+        writer = csv.writer(file)
+
+        writer.writerow(["Color Name", "Material Type", "Color RGB", "Specular Color RGB", "Specular Texture", "Ambient Color", "Ambient Texture", "Roughness", "Texture Name", "Bump"])
+
+        writer.writerows(unique_material_info)
+
+
+
+    print(f"Material graph info saved to {file_path}")
+
+
+
+    # Print summary report
+
+    print("\nSummary Report:")
+
+    for report in summary_report:
+
+        print(report)
+
+
+
+# Specify the file path where you want to save the output
+
+output_file_path = "C:/Users/Public/Documents/KeyShot Studio/Scripts/CSV/colorways.csv"
+
+save_material_graph_info_to_csv(output_file_path)
+```
+
+### Replicator v1.0.0
+
+```python
+# AUTHOR LUX DT ChatGPT
+
+# VERSION 1.0.0
+
+# GUI example, select a scene material from a list, get its name, duplicate, and assign to the first child in the scene tree.
+
+
+
+import lux
+
+import os
+
+import csv
+
+
+
+# Node type constants
+
+NODE_TYPE_GROUP = 1
+
+NODE_TYPE_MODEL = 5
+
+NODE_TYPE_MODEL_SET = 4
+
+NODE_TYPE_OBJECT = 2
+
+
+
+def get_material_selection():
+
     """
-    Duplicate all parameters of the original node into the new node.
-    
-    Parameters:
-    - original_node (ShaderNode): The original node whose parameters will be duplicated.
-    - new_node (ShaderNode): The new node where the parameters will be copied to.
+
+    Creates a dialog for the user to select a material from the scene.
+
+    Returns the name of the selected material or None if canceled.
+
     """
+
     try:
-        for parameter in original_node.getParameters():
-            new_node.getParameter(parameter.getID()).setValue(parameter.getValue())
-        print(f"Parameters copied successfully from '{original_node.getName()}' to '{new_node.getName()}'.")
+
+        scene_materials = lux.getSceneMaterials()  # Assuming this returns a list of material names (strings)
+
     except Exception as e:
-        print(f"Error copying parameters from '{original_node.getName()}': {e}")
+
+        print(f"Error retrieving scene materials: {e}")
+
+        return None
 
 
-# Example usage
-add_copied_material_to_multimaterial("MaterialName", "MultiMaterialName")
+
+    if not scene_materials:
+
+        print("No materials found in the scene.")
+
+        return None
+
+
+
+    dialog_fields = [("material", lux.DIALOG_ITEM, "Select a material:", 0, scene_materials)]
+
+
+
+    user_input = lux.getInputDialog(
+
+        title="Material Selection",
+
+        desc="Please select a material to duplicate:",
+
+        values=dialog_fields
+
+    )
+
+
+
+    if user_input:
+
+        selected_material_index = user_input["material"][0]
+
+        selected_material_name = scene_materials[selected_material_index]
+
+        print(f"Material selected: {selected_material_name}")
+
+        return selected_material_name
+
+    else:
+
+        print("Material selection canceled.")
+
+        return None
+
+
+
+
+
+def browse_csv_file():
+
+    """
+
+    Opens a file dialog to allow the user to browse for a CSV file.
+
+    Returns the selected CSV file path or None if no file is selected.
+
+    """
+
+    dialog_fields = [("file", lux.DIALOG_FILE, "Select a CSV file", "", "*.csv")]
+
+
+
+    user_input = lux.getInputDialog(
+
+        title="CSV File Selection",
+
+        desc="Please select a CSV file:",
+
+        values=dialog_fields
+
+    )
+
+
+
+    if user_input:
+
+        csv_file_path = user_input["file"]
+
+        if os.path.exists(csv_file_path):
+
+            print(f"CSV file selected: {csv_file_path}")
+
+            return csv_file_path
+
+        else:
+
+            print("CSV file not found.")
+
+            return None
+
+    else:
+
+        print("CSV selection canceled.")
+
+        return None
+
+
+
+
+
+def parse_csv_for_colors(csv_file_path):
+
+    """
+
+    Reads the CSV file and parses the 'Color RGB' column.
+
+    Returns a list of RGB tuples [(color_name, (R, G, B)), ...].
+
+    """
+
+    color_data = []
+
+
+
+    try:
+
+        with open(csv_file_path, newline='') as csvfile:
+
+            reader = csv.DictReader(csvfile)
+
+            for row in reader:
+
+                if 'Color RGB' in row and 'Color Name' in row:
+
+                    rgb_string = row['Color RGB']
+
+                    color_name = row['Color Name']
+
+                    rgb_tuple = parse_rgb_string(rgb_string)
+
+                    color_data.append((color_name, rgb_tuple))
+
+                    print(f"Parsed {color_name} with RGB {rgb_tuple}")
+
+        return color_data
+
+    except Exception as e:
+
+        print(f"Error reading CSV file: {e}")
+
+        return []
+
+
+
+
+
+def duplicate_selected_material_with_color(selected_material_name, rgb_values, material_name_suffix):
+
+    """
+
+    Duplicates the selected material by creating a multi-material copy,
+
+    applies the RGB values directly, and names the material with the suffix.
+
+    """
+
+    try:
+
+        # Ensure the original material is converted to a multi-material first
+
+        original_material_graph = lux.getMaterialGraph(name=selected_material_name)
+
+        if original_material_graph:
+
+            try:
+
+                original_material_graph.setMultiMaterial(enable=True)
+
+                print(f"Multi-material enabled for '{selected_material_name}'.")
+
+            except Exception as e:
+
+                print(f"Failed to enable multi-material for '{selected_material_name}': {e}")
+
+                return None
+
+        else:
+
+            print(f"Failed to retrieve material graph for '{selected_material_name}'.")
+
+            return None
+
+
+
+        copied_material_name = f"{selected_material_name}_{material_name_suffix}"
+
+
+
+        # Create a multi-material copy of the selected material
+
+        try:
+
+            cloned_material = lux.createMultiMaterial(
+
+                name=copied_material_name,
+
+                mat=selected_material_name
+
+            )
+
+        except Exception as e:
+
+            print(f"Error duplicating material '{selected_material_name}': {e}")
+
+            return None
+
+
+
+        if cloned_material:
+
+            print(f"Successfully duplicated material: {copied_material_name}")
+
+
+
+            # Normalize the RGB values before applying
+
+            normalized_rgb = normalize_rgb(rgb_values)
+
+
+
+            # Apply the normalized RGB values using change_diffuse_color
+
+            if not change_diffuse_color(copied_material_name, normalized_rgb):
+
+                print(f"Failed to apply color {rgb_values} to '{copied_material_name}'")
+
+                return None
+
+
+
+            # Add the copied material as a sub-material
+
+            handle_multi_material(selected_material_name, copied_material_name)
+
+
+
+            return copied_material_name
+
+        else:
+
+            print("Material duplication failed.")
+
+            return None
+
+
+
+    except Exception as e:
+
+        print(f"Error duplicating material: {e}")
+
+        return None
+
+
+
+
+
+def handle_multi_material(original_material_name, copied_material_name):
+
+    """
+
+    Handles the addition of the copied material as a sub-material
+
+    to the original multi-material.
+
+    """
+
+    try:
+
+        # Retrieve the multi-material object
+
+        multi_material = lux.getMultiMaterial(original_material_name)
+
+        if multi_material is None:
+
+            raise ValueError(f"Multi-material '{original_material_name}' not found.")
+
+
+
+        # Retrieve current sub-materials and add the new sub-material
+
+        current_sub_materials = multi_material.getSubMaterials()
+
+        current_sub_material_names = current_sub_materials  # Assume they are strings
+
+        print(f"Current sub-materials in '{original_material_name}': {current_sub_material_names}")
+
+
+
+        # Add the duplicated material as a sub-material
+
+        new_sub_materials = current_sub_material_names + [copied_material_name]
+
+        try:
+
+            multi_material.setSubMaterials(new_sub_materials)
+
+            print(f"Added '{copied_material_name}' as a sub-material to '{original_material_name}'.")
+
+        except Exception as e:
+
+            print(f"Failed to set sub-materials for '{original_material_name}': {e}")
+
+
+
+    except Exception as e:
+
+        print(f"Error handling multi-material: {e}")
+
+
+
+
+
+def change_diffuse_color(material_name, normalized_rgb):
+
+    """
+
+    Change the diffuse color of a material's shader node.
+
+    Accepts normalized RGB values.
+
+    Returns True if the color was successfully changed, False otherwise.
+
+    """
+
+    material_graph = lux.getMaterialGraph(name=material_name)
+
+    if not material_graph:
+
+        print(f"Material graph not found for material: {material_name}")
+
+        return False
+
+
+
+    success = False
+
+    # Iterate over all shader nodes
+
+    for shader_node in material_graph.getNodes():
+
+        # Iterate over all parameters in the node
+
+        for parameter in shader_node.getParameters():
+
+            if parameter.getName() == 'diffuse' and parameter.getType() == lux.PARAMETER_TYPE_COLORALPHA:
+
+                try:
+
+                    parameter.setValue(normalized_rgb)
+
+                    print(f"Diffuse color of '{material_name}' changed to {normalized_rgb}.")
+
+                    success = True
+
+                    break  # Exit after successfully setting the color
+
+                except Exception as e:
+
+                    print(f"Failed to assign color '{normalized_rgb}' to material '{material_name}': {e}")
+
+        if success:
+
+            break
+
+
+
+    if not success:
+
+        print(f"Failed to find a 'diffuse' parameter for material '{material_name}' or apply color.")
+
+        return False
+
+
+
+    return True
+
+
+
+
+
+def parse_rgb_string(rgb_string):
+
+    """
+
+    Converts an RGB string in the format 'xxx:xxx:xxx' to a tuple (R, G, B).
+
+    """
+
+    return tuple(map(int, rgb_string.split(':')))
+
+
+
+def normalize_rgb(rgb_tuple):
+
+    """
+
+    Normalizes an RGB tuple from the range 0-255 to 0.0-1.0 for KeyShot.
+
+    """
+
+    return tuple(val / 255.0 for val in rgb_tuple)
+
+
+
+
+
+# Main flow of the script
+
+selected_material = get_material_selection()
+
+if selected_material:
+
+    csv_file = browse_csv_file()
+
+    if csv_file:
+
+        # Parse the CSV and get the color data
+
+        color_data = parse_csv_for_colors(csv_file)
+
+        if color_data:
+
+            # Use the first color from the CSV for demonstration purposes
+
+            color_name, rgb_tuple = color_data[0]
+
+
+
+            # Duplicate the material and apply the RGB values directly
+
+            duplicate_selected_material_with_color(selected_material, rgb_tuple, color_name)
 ```
-
-The approach you found uses KeyShot’s internal API to manually create copies of material graphs. Unlike traditional Python copying methods like copy.deepcopy(), which rely on serialization, KeyShot’s API is designed to duplicate its own complex data structures, like material graphs, while ensuring that each copy remains distinct and can be manipulated independently.
-
-## Breakdown of the lux.createMultiMaterial() Method:
-
-1. Getting the Original Material Graph:
-
-
-```python
-mat_graph = lux.getMaterialGraph(name="cool-material")
-```
-
-
-- lux.getMaterialGraph(name="cool-material") retrieves the material graph of the specified material, named "cool-material".
-- A material graph in KeyShot consists of various nodes (such as shader nodes, texture nodes, etc.), and represents the complete material configuration for an object.
-
-2. Creating a New Multi-Material (Copy of the Original):
-
-
-```python
-clone_multi_material_of_mat_graph = lux.createMultiMaterial(
-name="cool-material-copy", mat="cool-material"
-)
-```
-
-
-- lux.createMultiMaterial() is the key here. This function is used to create a new instance of a multi-material.
-- Arguments:
-- name="cool-material-copy": This specifies the name of the new material being created. The name must be different from the original to distinguish between the two.
-- mat="cool-material": This indicates which material is being duplicated. The new multi-material will be a clone of "cool-material".
-- What This Does:
-- It creates a new multi-material, "cool-material-copy", which is essentially a copy of the original material graph ("cool-material").
-- Importantly, all the internal nodes and connections of the original material graph are replicated, but with new node IDs assigned.
-- This new material is distinct from the original, meaning that modifying the copied material ("cool-material-copy") won’t affect the original ("cool-material").
-
-3. Accessing the Copied Material Graph:
-
-
-```python
-mat_graph_copy = lux.getMaterialGraph(name="cool-material-copy")
-```
-
-
-- After the new material has been created, lux.getMaterialGraph() can be used again to retrieve the material graph for the copied material ("cool-material-copy").
-- At this point, you have full access to the nodes and parameters of the duplicate material graph, allowing you to edit, rename nodes, delete, or make other modifications.
-
-## Why lux.createMultiMaterial() Works for Copying Material Graphs:
-
-1. KeyShot’s Internal Cloning Mechanism:
-- The lux.createMultiMaterial() function is designed to handle the complexities involved in copying a material graph. Unlike Python’s copy.deepcopy(), which struggles with non-serializable objects like KeyShot’s custom types, lux.createMultiMaterial() uses internal KeyShot methods to ensure the material is duplicated correctly.
-- This includes creating all the necessary nodes, copying parameters, and ensuring that new node IDs are assigned to avoid any reference conflicts.
-2. New Unique IDs:
-- One of the crucial aspects of copying materials is ensuring that each node within the copied material graph has a unique ID. This is because:
-- Node IDs are used to identify nodes internally.
-- If two nodes from different material graphs shared the same ID, any changes made to one would inadvertently affect the other, causing unexpected behavior.
-- lux.createMultiMaterial() ensures that every node within "cool-material-copy" has its own new unique ID, making the copied material a fully independent entity.
-3. Avoiding Conflicts:
-- By giving new node IDs to each element in the material graph, KeyShot avoids the problem of shared state that can happen with simple references.
-- For instance, if you just referenced nodes from the original graph, any change to a node in the new material would reflect back on the original. By duplicating and assigning new IDs, "cool-material-copy" becomes a completely separate graph, allowing for independent modifications.
-
-## Advantages of Using lux.createMultiMaterial():
-
-1. Handles Complexity Under the Hood:
-- Material graphs in KeyShot can be incredibly complex, consisting of various interconnected nodes like shaders, textures, bump maps, and more.
-- Manually duplicating this structure, ensuring that all the connections are maintained, and re-assigning IDs for all nodes would be a daunting task. lux.createMultiMaterial() handles all these complexities, making it a convenient solution.
-2. Supports Full Customization:
-- Once the copy is made, you can modify it without any limitations:
-- Delete nodes you don’t need.
-- Rename nodes to give them more meaningful identifiers for the new material.
-- Add new nodes or reconnect existing nodes to customize the appearance further.
-- The fact that the copied material is a complete, independent graph means that you can use it as a starting point for new materials with only incremental modifications.
-3. Maintains Node Connections:
-- lux.createMultiMaterial() ensures that all connections between nodes are preserved in the copied graph.
-- This is critical for maintaining the visual properties of the material, as connections between shader nodes, textures, and parameters define how the material looks.
-
-### Potential Application for Sub-Materials:
-
-- While the primary use of lux.createMultiMaterial() is to copy multi-materials, this approach could potentially be adapted to work with sub-materials.
-- In the case of sub-materials, you might be able to:
-- Access the sub-material’s material graph separately.
-- Use lux.createSceneMaterial() or lux.createMultiMaterial() (depending on the sub-material type) to create a duplicate.
-- Ensure that the new copy gets new node IDs, which makes it independent of the original sub-material.
-
-### Summary:
-
-- Manual Copying with lux.createMultiMaterial(): This function provides a way to effectively clone material graphs within KeyShot, ensuring that all nodes get new unique IDs, thus preventing conflicts.
-- Why It Works: The internal mechanisms of KeyShot handle the complexity of copying, including reassigning node IDs, preserving connections, and maintaining the integrity of the copied material graph.
-- Practical Benefits:
-- You end up with a full, independent copy of the material.
-- This allows you to make changes to the copy without affecting the original material, supporting workflows where variant materials need to be created quickly.
-
-### Considerations:
-
-- While lux.createMultiMaterial() works well for multi-materials, the same approach may require adaptation for sub-materials.
-- Proper testing is required to ensure that the newly copied material behaves exactly like the original, with new properties and connections intact.
-
-This method of manual copying leverages KeyShot’s strengths in managing complex materials internally, making it an essential tool for creating variants and extending material libraries efficiently.
-
-Dwuplicating materials and nodes in KeyShot isn’t straightforward due to how it’s implemented internally.
-
-Let’s break it down a bit further and explain how it works more intuitively so you can feel confident using this technique.
-
-## The Essence of lux.createMultiMaterial() for Copying Material Graphs
-
-The approach that was shared with you essentially takes advantage of KeyShot’s internal API functions to create duplicates of materials in a way that respects the complexity of the material graph.
-
-### Understanding the Concept: Why You Need This Approach
-
-- Complexity of Material Graphs:
-- A material graph in KeyShot is not just a simple object—it’s a network of nodes, each representing a different aspect of the material (shaders, textures, bump maps, etc.).
-- These nodes are connected to form a graph structure, and each node is identified internally by Node IDs that KeyShot assigns.
-- Why Copying Material Graphs is Not Straightforward:
-- Python’s copy and deepcopy won’t work because lux.MaterialGraph is a custom, non-serializable object. These traditional methods try to pickle objects, but lux.MaterialGraph doesn’t conform to the standard Python object serialization rules.
-- This is why, if you’ve tried to do a deep copy (copy.deepcopy()), you’d get errors indicating that the lux.MaterialGraph is not serializable—basically, it can’t be easily converted into a form that can be copied by Python alone.
-
-### How lux.createMultiMaterial() Solves This Problem
-
-The lux.createMultiMaterial() function is KeyShot’s built-in way of creating a duplicate material that maintains all the internal complexity of the original but gives you a completely separate instance. Here’s why and how it works effectively:
-
-1. Creates a New Material with a New Name:
-- lux.createMultiMaterial(name="cool-material-copy", mat="cool-material") creates a new material ("cool-material-copy") based on the existing material ("cool-material").
-- The name is important because it serves as the new identifier for this material within the scene.
-2. New Node IDs Assigned Under the Hood:
-- Each node within the original "cool-material" material graph has a unique Node ID that KeyShot uses internally.
-- When you use lux.createMultiMaterial(), the entire structure of "cool-material" is duplicated, and new Node IDs are assigned to the nodes in "cool-material-copy".
-- This ensures that the new material is completely independent of the original. You can modify nodes in "cool-material-copy" without those changes affecting "cool-material".
-3. Preserves Relationships and Structure:
-- The connections between nodes, like how a texture might be applied to a shader, are preserved in the copied material graph.
-- This means the visual properties and relationships are kept intact, but with new, independent nodes.
-
-### Practical Example: Why This Matters
-
-Imagine you have a multi-material that consists of several sub-materials representing different appearances (e.g., different colors or finishes for a car part). You want to make a copy of this entire structure but change one aspect in the duplicate without affecting the original.
-
-- Using lux.createMultiMaterial() allows you to make that full duplicate, giving you the flexibility to adjust just the copied material.
-- If you tried to manually copy each node and connection yourself, it would be a very cumbersome process, and you’d have to ensure each new node had a distinct ID—something that the KeyShot API manages internally for you with createMultiMaterial().
-
-### Step-by-Step Recap
-
-1. Retrieve Original Material Graph:
-
-
-```python
-mat_graph = lux.getMaterialGraph(name="cool-material")
-```
-
-
-- This gets you the material graph for "cool-material" so you can understand its structure or manipulate it.
-
-2. Create a Duplicate of the Material:
-
-
-```python
-clone_multi_material_of_mat_graph = lux.createMultiMaterial(
-name="cool-material-copy", mat="cool-material"
-)
-```
-
-
-- This function creates a new material ("cool-material-copy") that is essentially a clone of "cool-material".
-- All nodes, connections, and properties are replicated, but they receive new IDs, ensuring no direct links remain between the original and the copy.
-
-3. Access and Work with the Copied Graph:
-
-
-```python
-mat_graph_copy = lux.getMaterialGraph(name="cool-material-copy")
-```
-
-
-- You can now access the copied material graph and manipulate it as needed—add nodes, change properties, etc.—without worrying about altering the original.
-
-### Why This is a Powerful Technique
-
-- Modular Flexibility: If you need to create multiple variations of a material, this approach is efficient. Instead of recreating the entire material from scratch, you can create a copy and tweak the parts that are different.
-- Safe Modifications: Because each node in the copy has a new Node ID, any changes you make are isolated to that copy. This isolation prevents unwanted changes from cascading back to the original material.
-- Efficient Handling of Complexity: Material graphs can be intricate, with many interconnected nodes and parameters. KeyShot’s internal handling of copying all these elements—reassigning IDs, keeping connections intact—makes this a much more efficient and error-free process compared to trying to manually recreate the graph.
-
-### What to Keep in Mind
-
-- New IDs Mean Independence: Always remember that the new Node IDs assigned during the duplication mean that the copied material is completely independent. This allows for safe experimentation without affecting your original setup.
-- Requires API Knowledge: This approach requires familiarity with KeyShot’s API methods (getMaterialGraph(), createMultiMaterial(), etc.), which are not as straightforward as typical Python functions but are powerful when used correctly.
-
-### Final Thought
-
-The concept of copying in KeyShot using lux.createMultiMaterial() is all about leveraging KeyShot’s built-in capabilities to handle the intricate relationships within a material graph. The KeyShot API does the heavy lifting of creating new, independent nodes and connections while preserving the overall structure and appearance of the original. This approach gives you the ability to build material variants quickly and with confidence that modifications are isolated to specific instances.

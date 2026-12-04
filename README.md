@@ -59,6 +59,7 @@ This makes the collection useful both to people learning KeyShot Python and to A
 ## Repository layout
 
 - [Scripting guides](lux%20python%20scripting%20guides/KeyShotPythonScripting_ToC.md) cover the API, materials, scene nodes, and transformations.
+  - [Material Colorways: Export to CSV and Replicate a Material](lux%20python%20scripting%20guides/KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md) — export scene material attributes to CSV and replicate a selected material using the first CSV color.
 - [Script examples](lux%20scripts/Scripting_Examples.md) cover materials, information, transforms, rendering, GUI scripting, and animation.
 - [AI skills](ai/skills/) provide configurations and references for multiple platforms.
 
@@ -78,7 +79,6 @@ The repository also includes scripts I've shared with the KeyShot community. The
 
 - [KeyShot Information Inspector v1.2.1](lux%20scripts/examples/inspector/KeyShot_Inspector_1_2.py): A GUI diagnostic utility with 72 selectable report operations across 12 categories. The author tested v1.2.0 and v1.2.1 in KeyShot and confirmed both working. See the [quick start and safety notes](lux%20scripts/examples/inspector/README_KeyShot_Inspector_v1_2_0.md) and [complete user guide](lux%20scripts/examples/inspector/KeyShot_Information_Inspector_v1_2_0_User_Guide.md).
 - [Material-to-OpenPBR Converter](lux%20scripts/examples/openpbr_material_converter.py): A material conversion example using shader parameters and material graph connections. See the [OpenPBR parameter reference](lux%20python%20material%20scripting%20guide%20and%20parameters/OpenPBR_and_Planar_Light.md#openpbr) and [shader node types and parameters](lux%20python%20scripting%20guides/KeyShotPythonScripting_ShaderNodeTypes%26Parameters_Documentation.md).
-- [Copy a material graph](lux%20python%20scripting%20guides/KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md) covers copying nodes and edges and adding the copy to a Multi-Material. The [material graph duplication reference](lux%20python%20scripting%20guides/KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md#manual-copy-of-material-graphs-using-keyshot-api) summarizes the process.
 
 For related GUI, API, transformation, and scripting guides, see the [documentation index](lux%20python%20scripting%20guides/KeyShotPythonScripting_ToC.md).
 

@@ -17,7 +17,7 @@
      - [Debugging Techniques](KeyShotPythonScripting_Debugging_Guide.md)
    - **Material Graph Scripting**
      - [Material Graph Guide](KeyShotPythonScripting_MaterialGraph_Guide.md)
-     - [Copy of a Material Graph](KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md)
+     - [Material Colorways: Export to CSV and Replicate a Material](KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md)
    - **Material Shaders in Scripting**
      - [Material Shaders Overview](../lux%20python%20material%20scripting%20guide%20and%20parameters/KeyShotPythonScripting_MaterialShaders_Documentation.md)
      - [Shader Classes and Parameters](../lux%20python%20material%20scripting%20guide%20and%20parameters/KeyShotPythonScripting_MaterialShaders_ClassesFunctionsParametersTypes_Documentation.md)

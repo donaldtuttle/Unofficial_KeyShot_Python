@@ -122,9 +122,8 @@
 - [Saves All Materials to the Library.py](examples/materials.md#saves-all-materials-to-the-librarypy)
 - [ShaderEdge Connect.py](examples/materials.md#shaderedge-connectpy)
 - [Batch Create Multi-Material Sub-Materials with Custom Advanced Shader Parameters.py](examples/materials.md#batch-create-multi-material-sub-materials-with-custom-advanced-shader-parameterspy)
-- <a name="material-to-openpbr-converter"></a>[openpbr_material_converter.py](examples/openpbr_material_converter.py) — Material-to-OpenPBR Converter v0.5.0 (modifies scene materials; test on a saved copy).
+- <a name="material-to-openpbr-converter"></a>[openpbr_material_converter.py](examples/openpbr_material_converter.py)
   - [OpenPBR parameter reference](../lux%20python%20material%20scripting%20guide%20and%20parameters/OpenPBR_and_Planar_Light.md#openpbr)
-- <a name="material-graph-duplication"></a>[Copy a material graph — guide](../lux%20python%20scripting%20guides/KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md#manual-copy-of-material-graphs-using-keyshot-api) — material graph nodes, edges, and Multi-Material reference. The standalone revision is pending KeyShot runtime verification.
 
 ### Model
 

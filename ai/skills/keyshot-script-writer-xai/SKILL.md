@@ -331,7 +331,7 @@ See `references/best-practices.md` and `references/2026-corrections.md` for the 
 - **Units**: Check/set with `lux.setSceneUnit(unit, keep=True)`. Note the parameter is `keep`, not `rescale`.
 - **Headless / CLI**: KeyShot supports `keyshot.exe --script "C:\path\to\script.py" --scene "scene.ksp"`. Check `lux.isHeadless()`. Always pass explicit paths.
 - **Error Handling**: Wrap key calls in try/except. Many lux methods return None on failure. Use `print(lux.getSceneInfo())` and `scene.find(...)` checks liberally.
-- **Material Graphs**: Editing node graphs is powerful but fragile — always backup scene first. Use `graph.executeGeometryNodes()` after geometry node changes. Re-query IDs after copy/link. OpenPBR and Planar Light parameters are read from the graph at runtime (`references/OpenPBR_and_Planar_Light.md`).
+- **Material Graphs**: Editing node graphs is powerful but fragile — always backup scene first. Use `graph.executeGeometryNodes()` after geometry node changes. Re-query IDs after copy/link. OpenPBR and Planar Light parameters are read from the graph at runtime (`references/Material_OpenPBR.txt` and `references/Material_Planar_Light.txt`).
 - **Large Scenes**: Limit depth in `find()` calls. Use model sets or configurations for variations instead of duplicating geometry.
 - **Output Formats**: Match extension to `RENDER_OUTPUT_*` constant. EXR/TIFF for 32-bit passes; JPEG for quick previews.
 - **Testing**: Develop in the Scripting Console (Window > Scripting Console). Use the Scripts tab to save/load reusable .py files. Add `print()` everywhere during development. Separate static checks from runtime tests.
@@ -345,7 +345,7 @@ See `references/best-practices.md` and `references/2026-corrections.md` for the 
 - Mandatory constraints: `references/constraints.md`
 - Best practices: `references/best-practices.md`
 - 2026 corrections and pitfalls: `references/2026-corrections.md`
-- OpenPBR / Planar Light runtime parameters: `references/OpenPBR_and_Planar_Light.md`
+- OpenPBR / Planar Light runtime parameters: `references/Material_OpenPBR.txt`, `references/Material_Planar_Light.txt`
 - Glossary: `references/glossary.md`
 - KeyShot Studio 2026 manual for the [Scripting Console](https://manuals.keyshot.com/kss2026/en-us/manual/scripting-console.html) and [Headless Scripting](https://manuals.keyshot.com/kss2026/en-us/manual/exposed-headless-scripting-functionality.html).
 - Scripting examples in KeyShot UI: Scripts tab > Examples

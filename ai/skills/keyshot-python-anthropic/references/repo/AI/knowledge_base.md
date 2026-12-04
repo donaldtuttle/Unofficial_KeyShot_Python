@@ -51,7 +51,7 @@ File naming in `kpsa_knowledge/` follows `KeyShotPythonScripting_<Topic>_<Type>.
 - [Material Graph Copy Guide](kpsa_knowledge/KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.txt)
 
 ### Materials (`AI/materials/`)
-- [OpenPBR and Planar Light runtime parameters](materials/OpenPBR_and_Planar_Light.md) — observed parameter values
+- [OpenPBR runtime parameters](materials/Material_OpenPBR.txt) and [Planar Light runtime parameters](materials/Material_Planar_Light.txt) — observed parameter values
 - [Shader Node Types & Parameters](materials/KeyShotPythonScripting_ShaderNodeTypes_and_Parameters_Documentation.txt)
 - Individual `Material_*.txt` parameter and usage files
 - [Material Graph Duplication](materials/Material_Graph_Duplication.txt)

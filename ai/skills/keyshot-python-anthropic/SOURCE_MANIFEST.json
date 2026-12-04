@@ -56,7 +56,7 @@
     },
     {
       "path": "AI/knowledge_base.md",
-      "sha256": "fbcbf2deb530c58bd43e4a87e7d6d896014ca3e2d11a40efc895d9b1fa77bae2"
+      "sha256": "fbaa25c3e362bfe57c480a38c996884e50276ed46ae12a6233a534a4f0cbd287"
     },
     {
       "path": "AI/kpsa_knowledge/KS_CustomInputDialog_GUI.txt",
@@ -245,10 +245,6 @@
     {
       "path": "AI/materials/Material_Xray.txt",
       "sha256": "1bb5acbb4aba09a3f8507e8c10143aece4daec8555e22a739b0185105138381a"
-    },
-    {
-      "path": "AI/materials/OpenPBR_and_Planar_Light.md",
-      "sha256": "4e08b4f2842d0e09141ffb916d25614adb8a338a66d1149adb42f720ebba44a1"
     },
     {
       "path": "AI/materials/openpbr_material_converter.py",
@@ -478,7 +474,6 @@
       "AI/materials/Material_Velvet.txt",
       "AI/materials/Material_Wireframe.txt",
       "AI/materials/Material_Xray.txt",
-      "AI/materials/OpenPBR_and_Planar_Light.md",
       "AI/materials/openpbr_material_converter.py",
       "AI/skill_core.md",
       "lux/KeyShot_lux_API.md",

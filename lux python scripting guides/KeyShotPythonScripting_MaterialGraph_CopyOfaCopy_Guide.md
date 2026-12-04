@@ -5,6 +5,8 @@ This guide demonstrates a two-script workflow for creating a color variation of 
 The two original scripts are reproduced in full below, with their author, version, comments, and implementation retained. This workflow is not a manual node-and-edge copy or a material-graph import. The CSV supplies the color and name suffix; the existing scene material supplies the material to copy.
 
 > [!IMPORTANT]
+> **OpenPBR materials are not supported by this workflow.** The exporter may report a `base_color` value, but the replicator requires a writable `diffuse` parameter of type `lux.PARAMETER_TYPE_COLORALPHA` and does not set OpenPBR's `base_color`.
+>
 > The replication script attempts **one color variation per run**, using the first data row of the CSV. It is not a batch colorway importer. It modifies the original material by enabling Multi-Material before creating the copy. Work in a saved copy of your scene and check the result before saving.
 
 ## Contents

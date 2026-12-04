@@ -24,7 +24,8 @@ keyshot-script-writer/
     ├── constraints.md                # Hard rules
     ├── best-practices.md
     ├── 2026-corrections.md
-    ├── OpenPBR_and_Planar_Light.md
+    ├── Material_OpenPBR.txt
+    ├── Material_Planar_Light.txt
     ├── glossary.md
     ├── keyshot-script-examples.md
     ├── KeyShot_Best_Practices_Examples.md

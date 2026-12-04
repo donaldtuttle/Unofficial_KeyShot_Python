@@ -1,5 +1,5 @@
 Bundled Unofficial_KeyShot_Python references. Connected GitHub and KeyShot MCP tools are optional, not included.
-LICENSE: GPLv3.
+LICENSE: GPLv3. Full text in `LICENSE`.
 
 Install the whole folder, named `keyshot-python` to match the skill's `name`:
 - Claude Code: `~/.claude/skills/keyshot-python/` (all projects) or `<project>/.claude/skills/keyshot-python/` (one project).

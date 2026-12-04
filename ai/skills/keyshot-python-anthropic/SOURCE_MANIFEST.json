@@ -404,6 +404,12 @@
         "path": "references/api/2026.3/symbols.json",
         "sha256": "78553ca80916815cab014fc4d3db5c00909728e05a1085ff168757f367f4117a"
       }
-    ]
+    ],
+    "license": {
+      "path": "LICENSE",
+      "source": "LICENSE",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "spdx": "GPL-3.0"
+    }
   }
 }

@@ -72,6 +72,11 @@
 - [Get SceneTree.py](examples/import-export-and-information.md#get-scenetreepy)
 - [Get Scenes Material Parameters and Save to File.py](examples/import-export-and-information.md#get-scenes-material-parameters-and-save-to-filepy)
 - [Get_Camera_Info.py](examples/import-export-and-information.md#get_camera_infopy)
+- <a name="keyshot-information-inspector"></a>[KeyShot_Inspector_1_2.py](examples/inspector/KeyShot_Inspector_1_2.py) — KeyShot Information Inspector v1.2.1 (GUI diagnostic utility; 72 selectable report operations across 12 categories).
+  - [Quick start and safety notes](examples/inspector/README_KeyShot_Inspector_v1_2_0.md)
+  - [Complete user guide (v1.2.0)](examples/inspector/KeyShot_Information_Inspector_v1_2_0_User_Guide.md)
+  - [test_KeyShot_Information_Inspector_v1_2_0.py](examples/inspector/test_KeyShot_Information_Inspector_v1_2_0.py) — companion offline regression tests, not a KeyShot scene script.
+  - [Animation runtime checks](examples/inspector/RUNTIME_CHECKS.md)
 
 ### Load
 
@@ -117,6 +122,9 @@
 - [Saves All Materials to the Library.py](examples/materials.md#saves-all-materials-to-the-librarypy)
 - [ShaderEdge Connect.py](examples/materials.md#shaderedge-connectpy)
 - [Batch Create Multi-Material Sub-Materials with Custom Advanced Shader Parameters.py](examples/materials.md#batch-create-multi-material-sub-materials-with-custom-advanced-shader-parameterspy)
+- <a name="material-to-openpbr-converter"></a>[openpbr_material_converter.py](examples/openpbr_material_converter.py) — Material-to-OpenPBR Converter v0.5.0 (modifies scene materials; test on a saved copy).
+  - [OpenPBR parameter reference](../lux%20python%20material%20scripting%20guide%20and%20parameters/OpenPBR_and_Planar_Light.md#openpbr)
+- <a name="material-graph-duplication"></a>[Copy a material graph — guide](../lux%20python%20scripting%20guides/KeyShotPythonScripting_MaterialGraph_CopyOfaCopy_Guide.md#manual-copy-of-material-graphs-using-keyshot-api) — material graph nodes, edges, and Multi-Material reference. The standalone revision is pending KeyShot runtime verification.
 
 ### Model
 

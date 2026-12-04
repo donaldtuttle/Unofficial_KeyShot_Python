@@ -40,7 +40,7 @@
     },
     {
       "path": "AI/examples/openpbr_material_converter.py",
-      "sha256": "58512871ede8ef14dd9e35cb21a276857c5ebb6e60b54bb50f3e918565af43fc"
+      "sha256": "ec28e7412f5ef87cc018898c1b7eda657be42599ccc8b3ae17547d28ea2a27d9"
     },
     {
       "path": "AI/glossary.md",
@@ -248,7 +248,7 @@
     },
     {
       "path": "AI/materials/openpbr_material_converter.py",
-      "sha256": "58512871ede8ef14dd9e35cb21a276857c5ebb6e60b54bb50f3e918565af43fc"
+      "sha256": "ec28e7412f5ef87cc018898c1b7eda657be42599ccc8b3ae17547d28ea2a27d9"
     },
     {
       "path": "AI/reference/mode-comparison.md",

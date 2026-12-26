@@ -13,6 +13,16 @@ Moving forward, the goal is to maintain this as an evolving, AI-agnostic KeyShot
 
 The idea is simple: preserve the knowledge, keep it current, and make it accessible to both people learning KeyShot Python and AI assistants helping them write scripts.
 
+## Install the agent skill with skills.sh
+
+From your agent project directory, run:
+
+```sh
+npx skills add https://github.com/donaldtuttle/Unofficial_KeyShot_Python/tree/main/ai/skills/keyshot-python-anthropic --skill keyshot-python
+```
+
+Installs the self-contained KeyShot Python adapter, including the pinned API references and static symbol checker. The CLI installs it under the skill name `keyshot-python`; use it with Codex or another supported agent. KeyShot execution still requires an actual KeyShot installation; static checks are not runtime validation.
+
 ## API source of truth — KeyShot Studio 2026.3
 
 The API references were captured from KeyShot Studio 2026.3 for Windows, build 15.2.0.140 with embedded Python 3.13.12. The GUI references are:

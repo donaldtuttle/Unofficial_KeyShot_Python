@@ -1,9 +1,5 @@
-Bundled Unofficial_KeyShot_Python references. Connected GitHub and KeyShot MCP tools are optional, not included.
-LICENSE: GPLv3. Full text in `LICENSE`.
+# KeyShot Python
 
-Install the whole folder, named `keyshot-python` to match the skill's `name`:
-- Claude Code: `~/.claude/skills/keyshot-python/` (all projects) or `<project>/.claude/skills/keyshot-python/` (one project).
-- Claude apps: Customize > Skills, upload a ZIP of the `keyshot-python` folder.
+Install the whole keyshot-python skill folder to keep the GUI and headless references, material guides and static checker together. Ask the assistant to review a script or generate a read-only scene inventory. Run the checker with Python 3 against the proposed script. Actual scene execution requires KeyShot. No MCP bridge or external Python packages are required for static checking.
 
-In the repository this folder is `ai/skills/keyshot-python-anthropic/`. Rename it to `keyshot-python` when you install it.
-The `lux` API captures are split into parts that fit one file read. `SOURCE_MANIFEST.json` records the source commit, every file's hash and how the parts rebuild the unsplit captures.
+The legacy directory name keyshot-python-anthropic is retained for existing install links. All three distributions use this same source. The GUI symbol index does not validate headless availability. See LICENSE for GPLv3 terms.

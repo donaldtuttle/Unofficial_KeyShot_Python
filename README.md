@@ -1,6 +1,8 @@
 
 # Unofficial KeyShot Python
 
+[![skills.sh — Install](https://img.shields.io/badge/skills.sh-Install-222222)](#install-the-agent-skill-with-skillssh)
+
 Unofficial KeyShot Python API references, scripting documentation, material and shader information, examples, training resources, and platform-agnostic AI agent configurations.
 
 This repository originally started as a collection of technical documentation, scripts, and reference materials I developed for my KeyShot Python training courses. Over time, it grew into a much larger knowledge base covering the lux and luxmath APIs, material and shader parameters, scripting workflows, practical examples, and information I’ve collected through years of working with KeyShot.
@@ -22,6 +24,20 @@ npx skills add https://github.com/donaldtuttle/Unofficial_KeyShot_Python/tree/ma
 ```
 
 Installs the self-contained KeyShot Python adapter, including the pinned API references and static symbol checker. The CLI installs it under the skill name `keyshot-python`; use it with Codex or another supported agent. KeyShot execution still requires an actual KeyShot installation; static checks are not runtime validation.
+
+## Build KeyShot Python 1.2.0
+
+The [shared source](ai/skills/keyshot-python-anthropic/SKILL.md) retains its original path for compatibility. Its workflow, 70 reference files and static checker ship together. Other provider folders are earlier alternatives and are excluded from these builds. Choose one installation per host.
+
+Run from the checkout with Python 3.10 or later:
+
+```sh
+python test_build.py
+python build.py
+python build.py --verify
+```
+
+The standalone skill, OpenAI plugin and Claude Code plugin appear in `dist/` with SHA256SUMS. For Claude Code, extract the ZIP and load its root with `--plugin-dir`. To update instructions, edit the shared SKILL.md, set its metadata version and run `python build.py --sync-entry`. Keep API captures and the checker index on the same build. [Packaging and evidence](docs/SKILL_PACKAGING.md).
 
 ## API source of truth — KeyShot Studio 2026.3
 

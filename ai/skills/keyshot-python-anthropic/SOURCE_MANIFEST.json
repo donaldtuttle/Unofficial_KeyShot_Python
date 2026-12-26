@@ -1,7 +1,7 @@
 {
   "repository": "donaldtuttle/Unofficial_KeyShot_Python",
   "commit": "5c4a38db84c2cb7bff9596ab98c90d3712a279b5",
-  "note": "Hashes describe this package. Files with \"source\" mirror that repository path unchanged. The lux captures are split; split_captures shows how the parts rebuild the unsplit files at the repository root.",
+  "note": "Commit identifies the upstream reference baseline. Entry point and package metadata track the consolidated distribution. Rebuild split captures by dropping the first three lines of each part.",
   "files": [
     {
       "path": "AI/best-practices.md",
@@ -312,11 +312,11 @@
   ],
   "package": {
     "name": "keyshot-python",
-    "version": "1.1.2",
+    "version": "1.2.0",
     "entry_point": {
       "path": "SKILL.md",
       "copied_from": "ai/skills/keyshot-python-anthropic/SKILL.md",
-      "sha256": "85b4b22519d811f128c62853913597d08ccd468af9fc64d28a24975ec20d56c8"
+      "sha256": "d6d6551abfbf3840ad94c6b049039dae27f4518e80674c17c2b5a6debc7bfc68"
     },
     "content": [
       "AI/best-practices.md",

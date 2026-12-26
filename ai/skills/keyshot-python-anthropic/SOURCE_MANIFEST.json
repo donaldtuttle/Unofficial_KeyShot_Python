@@ -113,7 +113,7 @@
     },
     {
       "path": "AI/materials/Material_Flat.txt",
-      "sha256": "532c40c26c3e6f15fca885f0f776107ff60d705c0fe661ba3c9f6c0c9bb944b1"
+      "sha256": "3ade90d548fb69335faab06ccb818a674760f159b677eef9cbe426bbfc6fe6b9"
     },
     {
       "path": "AI/materials/Material_Gem.txt",
@@ -312,11 +312,11 @@
   ],
   "package": {
     "name": "keyshot-python",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "entry_point": {
       "path": "SKILL.md",
       "copied_from": "ai/skills/keyshot-python-anthropic/SKILL.md",
-      "sha256": "d6d6551abfbf3840ad94c6b049039dae27f4518e80674c17c2b5a6debc7bfc68"
+      "sha256": "cb21a8906910b992597b729efd71a36bd82b89363e6237d5cc7a574645f790a4"
     },
     "content": [
       "AI/best-practices.md",

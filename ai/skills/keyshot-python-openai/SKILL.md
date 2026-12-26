@@ -1,6 +1,6 @@
 ---
-name: keyshot-python
-description: Write, review, or debug KeyShot Python scripts using versioned lux and luxmath evidence. Use for KeyShot scripting tasks, not general Python or KeyShot training-content production.
+name: keyshot-python-openai
+description: Legacy OpenAI adapter for KeyShot Python. Use when explicitly requested for a workflow that relies on external API references. For the current self-contained package, use keyshot-python.
 ---
 
 # KeyShot Python scripting

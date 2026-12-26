@@ -26,7 +26,13 @@ npx skills add https://github.com/donaldtuttle/Unofficial_KeyShot_Python/tree/ma
 
 Installs the self-contained KeyShot Python adapter, including the pinned API references and static symbol checker. The CLI installs it under the skill name `keyshot-python`; use it with Codex or another supported agent. KeyShot execution still requires an actual KeyShot installation; static checks are not runtime validation.
 
-## Build KeyShot Python 1.2.0
+### If Claude Code loads an older plugin
+
+Start a fresh session after installing. Ask for the active skill path, the package version from `SOURCE_MANIFEST.json` and the index path and build label reported by the bundled checker with `--json`. This release reports `keyshot-python` **1.2.1** and **2026.3**. If you see a beta index, update or disable the older Claude plugin in that host and open a fresh session. Installing the standalone skill leaves previously installed plugins in place.
+
+The older [OpenAI adapter](ai/skills/keyshot-python-openai/SKILL.md) now has its own name, `keyshot-python-openai`. The shared package keeps the `keyshot-python` name for all hosts.
+
+## Build KeyShot Python 1.2.1
 
 The [shared source](ai/skills/keyshot-python-anthropic/SKILL.md) retains its original path for compatibility. Its workflow, 70 reference files and static checker ship together. Other provider folders are earlier alternatives and are excluded from these builds. Choose one installation per host.
 

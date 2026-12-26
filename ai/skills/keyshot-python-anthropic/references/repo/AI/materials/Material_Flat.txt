@@ -24,4 +24,4 @@ This material is often used as a black-out material behind car grills or other m
 Color
 Click the color box to launch the Color Picker, which allows you to select the color of the material. The flat material has no shading or other surface properties. It will show the solid color you have selected over the entire part that the material is applied to.
 
-"Flat" material type represents a more basic form, likely focusing on flat, non-reflective surfaces with minimal additional properties beyond basic color and opacity​​.
+"Flat" material type represents a more basic form, likely focusing on flat, non-reflective surfaces with minimal additional properties beyond basic color and opacity.

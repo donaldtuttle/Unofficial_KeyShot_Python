@@ -1,8 +1,10 @@
-# KeyShot Python 1.2.0
+# KeyShot Python 1.2.1
 
 The canonical folder remains [ai/skills/keyshot-python-anthropic](../ai/skills/keyshot-python-anthropic/) to preserve existing URLs. All distributions use its SKILL.md and shared workflow. The OpenAI, xAI and reviewer directories are retained for compatibility. They are not additional inputs to the builder.
 
 ## What changed
+
+- Version 1.2.1 reserves `keyshot-python` for the canonical adapter, adds guidance for stale plugin installations and cleans two invisible characters from the Flat reference. Its updated hash is pinned in the manifest. The API captures and checker index are unchanged.
 
 - The scripting assistant now respects an explicitly requested build, preserves working examples, and distinguishes source evidence from live observations.
 - The workflow combines mode-aware checks, owner and argument review, safe scene changes and specific correction guidance. The bundled examples are references, never automatic actions.

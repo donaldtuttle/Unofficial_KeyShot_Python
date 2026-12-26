@@ -3,13 +3,17 @@ name: keyshot-python
 description: Generate, review and debug KeyShot Python scripts. Use for lux, luxmath, KeyShot scripting, materials, shader graphs, cameras, rendering, headless scripts, and KeyShot Studio 2026.3 API questions.
 license: GPL-3.0-only
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   author: Donald Tuttle
 ---
 
 # KeyShot Python Scripting Assistant
 
 Use the [shared workflow](references/repo/AI/skill_core.md) across all hosts. Read the [constraints](references/repo/AI/constraints.md) in full before each scripting task, then [best practices](references/repo/AI/best-practices.md), the [topic guide](references/repo/AI/knowledge_base.md) and [keyword index](references/repo/AI/index.md). Read the relevant source passages before implementing. The same workflow applies when reviewing a script.
+
+## Resolve duplicate installations
+
+If two copies are available, identify the active skill folder and check the package version in its `SOURCE_MANIFEST.json`. Keep the checker and API index together in that folder. Run the bundled checker with `--json` and an explicit `--index` as described below. Compare its reported index path, build label (`2026.3`) and SHA-256 with that folder's manifest and release. Report a beta or conflicting index before using it as evidence. Do not disable a user's plugin automatically.
 
 ## Choose the evidence
 

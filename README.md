@@ -1,6 +1,7 @@
 
 # Unofficial KeyShot Python
 
+[![skills.sh](https://skills.sh/b/donaldtuttle/Unofficial_KeyShot_Python)](https://skills.sh/donaldtuttle/unofficial_keyshot_python)
 [![skills.sh — Install](https://img.shields.io/badge/skills.sh-Install-222222)](#install-the-agent-skill-with-skillssh)
 
 Unofficial KeyShot Python API references, scripting documentation, material and shader information, examples, training resources, and platform-agnostic AI agent configurations.
